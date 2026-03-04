@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Lock, User } from 'lucide-react';
+import { Lock, Mail, Eye, EyeOff } from 'lucide-react';
 
 export default function Login() {
     const navigate = useNavigate();
     const [loading, setLoading] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
 
     const handleLogin = (e) => {
         e.preventDefault();
@@ -17,93 +18,102 @@ export default function Login() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8 bg-[url('https://images.unsplash.com/photo-1557683316-973673baf926?q=80&w=2629&auto=format&fit=crop')] bg-cover bg-center relative">
-            <div className="absolute inset-0 bg-primary-600/60 backdrop-blur-sm"></div>
-
-            <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10">
-                <h2 className="mt-6 text-center text-3xl font-extrabold text-white">
-                    Gestor Documental
-                </h2>
-                <p className="mt-2 text-center text-sm text-gray-200">
-                    Inicia sesión para acceder a tu cuenta
-                </p>
+        <div className="min-h-screen bg-gray-50 flex flex-col relative overflow-hidden font-sans">
+            {/* Top Teal Header Section */}
+            <div className="h-[40vh] bg-[#0C9997] flex items-center justify-center pt-8">
+                <img
+                    src="/Frame 2147224254.png"
+                    alt="Banco Bolivariano"
+                    className="h-16 object-contain"
+                />
             </div>
 
-            <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10">
-                <div className="bg-white py-8 px-4 shadow-xl sm:rounded-xl sm:px-10 border border-gray-100">
+            {/* Login Card Container */}
+            <div className="flex-1 flex justify-center -mt-24 px-4 sm:px-0 relative z-10 mb-12">
+                <div className="bg-white p-8 sm:p-12 rounded-[20px] shadow-2xl w-full max-w-[500px] border border-gray-100 flex flex-col">
+                    <h2 className="text-[28px] font-extrabold text-slate-800 mb-8">
+                        Iniciar sesión
+                    </h2>
+
                     <form className="space-y-6" onSubmit={handleLogin}>
-                        <div>
-                            <label htmlFor="usuario" className="block text-sm font-medium text-text-main">
+                        {/* Usuario Field */}
+                        <div className="space-y-2">
+                            <label className="text-[13px] font-bold text-gray-400 uppercase tracking-wide">
                                 Usuario
                             </label>
-                            <div className="mt-1 relative rounded-md shadow-sm">
-                                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                    <User className="h-5 w-5 text-gray-400" />
-                                </div>
+                            <div className="relative border-b-2 border-gray-200 focus-within:border-[#0C9997] transition-colors pb-1 flex items-center">
+                                <Mail className="h-5 w-5 text-slate-400 mr-3" />
                                 <input
-                                    id="usuario"
-                                    name="usuario"
                                     type="text"
                                     required
-                                    className="focus:ring-primary-500 focus:border-primary-500 block w-full pl-10 sm:text-sm border-gray-300 rounded-md py-3 bg-gray-50 text-text-main placeholder-gray-400"
-                                    placeholder="admin@empresa.com"
+                                    className="block w-full text-[16px] text-slate-700 placeholder-gray-400 bg-transparent outline-none py-2"
+                                    placeholder="Usuario"
                                 />
                             </div>
                         </div>
 
-                        <div>
-                            <label htmlFor="contrasena" className="block text-sm font-medium text-text-main">
+                        {/* Contraseña Field */}
+                        <div className="space-y-2">
+                            <label className="text-[13px] font-bold text-gray-400 uppercase tracking-wide">
                                 Contraseña
                             </label>
-                            <div className="mt-1 relative rounded-md shadow-sm">
-                                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                    <Lock className="h-5 w-5 text-gray-400" />
-                                </div>
+                            <div className="relative border-b-2 border-gray-200 focus-within:border-[#0C9997] transition-colors pb-1 flex items-center">
+                                <Lock className="h-5 w-5 text-slate-400 mr-3" />
                                 <input
-                                    id="contrasena"
-                                    name="contrasena"
-                                    type="password"
+                                    type={showPassword ? "text" : "password"}
                                     required
-                                    className="focus:ring-primary-500 focus:border-primary-500 block w-full pl-10 sm:text-sm border-gray-300 rounded-md py-3 bg-gray-50 text-text-main"
-                                    placeholder="••••••••"
+                                    className="block w-full text-[16px] text-slate-700 placeholder-gray-400 bg-transparent outline-none py-2"
+                                    placeholder="Contraseña"
                                 />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    className="p-1 focus:outline-none text-gray-400 hover:text-slate-600 transition-colors"
+                                >
+                                    {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                                </button>
                             </div>
                         </div>
 
-                        <div className="flex items-center justify-between">
+                        {/* Options */}
+                        <div className="flex items-center justify-between pt-2">
                             <div className="flex items-center">
                                 <input
                                     id="remember-me"
-                                    name="remember-me"
                                     type="checkbox"
-                                    className="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded"
+                                    className="h-4 w-4 text-[#0C9997] focus:ring-[#0C9997] border-gray-300 rounded cursor-pointer"
                                 />
-                                <label htmlFor="remember-me" className="ml-2 block text-sm text-text-muted">
+                                <label htmlFor="remember-me" className="ml-2 block text-[13px] font-medium text-slate-500 cursor-pointer">
                                     Recordarme
                                 </label>
                             </div>
 
-                            <div className="text-sm">
-                                <a href="#" className="font-medium text-primary-600 hover:text-primary-500">
+                            <div className="text-[13px]">
+                                <a href="#" className="font-semibold text-slate-500 hover:text-slate-700 transition-colors tracking-tight">
                                     Olvidé mi contraseña
                                 </a>
                             </div>
                         </div>
 
-                        <div>
+                        {/* Login Button */}
+                        <div className="pt-4">
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 disabled:opacity-70 transition-all"
+                                className="w-full flex justify-center py-4 px-4 rounded-xl shadow-lg shadow-[#0C9997]/20 text-[16px] font-bold text-white bg-[#0C9997] hover:bg-[#0a8785] focus:outline-none transition-all duration-300 transform active:scale-[0.98] disabled:opacity-70"
                             >
                                 {loading ? 'Iniciando sesión...' : 'Iniciar sesión'}
                             </button>
                         </div>
                     </form>
 
-                    <div className="mt-6 border-t border-gray-200 pt-6">
-                        <p className="text-center text-xs text-text-muted">
-                            Si presentas un inconveniente, comunícate con soporte.
+                    {/* Support Footer */}
+                    <div className="mt-10 pt-6">
+                        <p className="text-center text-[14px] text-slate-500 leading-relaxed font-medium">
+                            Si presentas un inconveniente, comunícate con{' '}
+                            <a href="#" className="text-[#0C9997] font-bold hover:underline">
+                                soporte.
+                            </a>
                         </p>
                     </div>
                 </div>

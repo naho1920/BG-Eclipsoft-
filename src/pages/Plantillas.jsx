@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Plus, FileText, CheckCircle2, XCircle, RefreshCw, Edit2, Trash2, Filter, ChevronLeft, ChevronRight, FileCode } from 'lucide-react';
 
 const MOCK_TEMPLATES = [
@@ -10,10 +10,27 @@ const MOCK_TEMPLATES = [
 
 export default function Plantillas() {
     const navigate = useNavigate();
+    const location = useLocation();
     const [searchTerm, setSearchTerm] = useState('');
     const [templates, setTemplates] = useState(MOCK_TEMPLATES);
     const [templateToDelete, setTemplateToDelete] = useState(null);
-    const [toast, setToast] = useState({ visible: false, message: '' });
+    const [toast, setToast] = useState({ visible: false, message: '', title: 'Plantilla eliminada' });
+
+    useEffect(() => {
+        if (location.state?.showToast) {
+            setToast({
+                visible: true,
+                message: location.state.toastMessage || 'Acción completada con éxito.',
+                title: location.state.toastTitle || 'Plantilla añadida'
+            });
+            if (location.state.newTemplate) {
+                setTemplates(prev => [location.state.newTemplate, ...prev]);
+            }
+            // Clear location state to avoid re-toast on refresh
+            window.history.replaceState({}, document.title);
+            setTimeout(() => setToast({ visible: false, message: '', title: '' }), 4000);
+        }
+    }, [location.state]);
 
     const handleDeleteClick = (template) => {
         setTemplateToDelete(template);
@@ -25,11 +42,11 @@ export default function Plantillas() {
             setTemplateToDelete(null);
 
             // Show toast
-            setToast({ visible: true, message: 'Se eliminó con éxito la plantilla.' });
+            setToast({ visible: true, message: 'Se eliminó con éxito la plantilla.', title: 'Plantilla eliminada' });
 
             // Hide toast after 3 seconds
             setTimeout(() => {
-                setToast({ visible: false, message: '' });
+                setToast({ visible: false, message: '', title: '' });
             }, 3000);
         }
     };
@@ -224,7 +241,7 @@ export default function Plantillas() {
                             </div>
                         </div>
                         <div>
-                            <h3 className="text-[15px] font-bold text-[#1a2f08] mb-1 leading-tight">Plantilla eliminada</h3>
+                            <h3 className="text-[15px] font-bold text-[#1a2f08] mb-1 leading-tight">{toast.title}</h3>
                             <p className="text-[13px] text-[#55694c] leading-snug">
                                 {toast.message}
                             </p>

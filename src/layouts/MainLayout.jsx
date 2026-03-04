@@ -1,5 +1,5 @@
 import { Home, Users, FileText, Building2, LayoutGrid, ClipboardList, Mail, Package, LogOut } from 'lucide-react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 
 const navigationGroups = [
     {
@@ -53,6 +53,12 @@ function StoreIcon(props) {
 }
 
 export default function MainLayout() {
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        // Here you could clear tokens/storage if needed
+        navigate('/login');
+    };
     return (
         <div className="flex h-screen overflow-hidden bg-background">
             {/* Sidebar */}
@@ -61,13 +67,10 @@ export default function MainLayout() {
                 {/* Branding Header */}
                 <div className="pt-6 pb-4 px-6 relative z-10 flex flex-col items-center border-b border-light-teal border-opacity-20">
                     <img
-                        src="/banco-bolivariano-logo.png"
-                        alt="Banco Bolivariano"
-                        className="h-9 object-contain mb-1"
+                        src="/Frame 2147224254.png"
+                        alt="Logo"
+                        className="h-10 object-contain"
                     />
-                    <div className="text-[11px] font-normal opacity-90 mt-0.5 tracking-wide">
-                        Administrator
-                    </div>
                 </div>
 
                 <div className="flex-1 overflow-y-auto py-4 custom-scrollbar relative z-10">
@@ -113,7 +116,10 @@ export default function MainLayout() {
 
                 {/* Footer / Logout */}
                 <div className="p-4 border-t border-white/20 relative z-10 mt-auto">
-                    <button className="flex items-center w-full px-4 py-2 text-[13px] font-semibold text-white transition-opacity hover:opacity-80">
+                    <button
+                        onClick={handleLogout}
+                        className="flex items-center w-full px-4 py-2 text-[13px] font-semibold text-white transition-opacity hover:opacity-80"
+                    >
                         <LogOut className="mr-3 h-[18px] w-[18px] opacity-90 stroke-[2.5px]" />
                         Cerrar sesión
                     </button>
