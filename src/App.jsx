@@ -21,9 +21,10 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<Login />} />
+          <Route path="/" element={<Navigate to="/login" replace />} />
 
-          <Route path="/" element={<MainLayout />}>
-            <Route index element={<Dashboard />} />
+          <Route element={<MainLayout />}>
+            <Route path="/dashboard" element={<Dashboard />} />
             <Route path="usuarios" element={<Usuarios />} />
             <Route path="plantillas" element={<Plantillas />} />
             <Route path="compania" element={<Compania />} />

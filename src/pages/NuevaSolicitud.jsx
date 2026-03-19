@@ -7,7 +7,7 @@ export default function NuevaSolicitud() {
     const [activeTab, setActiveTab] = useState('manual');
 
     // Shared selectors
-    const [company, setCompany] = useState('Banco Bolivariano');
+    const [company, setCompany] = useState('Banco de Guayaquil');
     const [area, setArea] = useState('');
     const [areaOpen, setAreaOpen] = useState(false);
     const [proceso, setProceso] = useState('Contrato de Afiliación de Comercios a red CNB');
@@ -141,8 +141,8 @@ export default function NuevaSolicitud() {
 
         const newSolicitud = {
             secuencia: String(Math.floor(Math.random() * 9000000) + 1000000),
-            grupo: 'Banco Bo.',
-            compania: 'Banco Bo.',
+            grupo: 'Banco Gu.',
+            compania: 'Banco Gu.',
             proceso: proceso.length > 20 ? proceso.substring(0, 20) + '...' : proceso,
             identificacion: activeTab === 'manual' && firmantes.length > 0 ? firmantes[0].identificacion : '0000000000',
             firmante: firmanteName,
@@ -165,19 +165,14 @@ export default function NuevaSolicitud() {
             {/* Top Bar */}
             <div className="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between">
                 <button
-                    onClick={() => navigate('/')}
+                    onClick={() => navigate('/dashboard')}
                     className="flex items-center text-[13px] font-medium text-slate-600 hover:text-slate-900 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                 >
                     <ArrowLeft className="w-4 h-4 mr-2" />
                     Regresar
                 </button>
 
-                <div className="flex items-center space-x-2">
-                    <div className="w-8 h-8 bg-white border border-gray-200 rounded flex items-center justify-center shrink-0">
-                        <span className="text-[#18AFA3] font-bold text-sm font-serif">B<span className="text-[#0e786f]">B</span></span>
-                    </div>
-                    <span className="font-bold text-[16px] text-slate-800">Banco Bolivariano</span>
-                </div>
+                <img src="/Logoheader.png" alt="Banco de Guayaquil" className="h-[28px] object-contain" />
 
                 <div className="flex items-center space-x-3">
                     <div className="h-8 w-8 rounded-full bg-primary-600 text-white flex items-center justify-center font-semibold text-sm">
@@ -203,7 +198,7 @@ export default function NuevaSolicitud() {
                             ${activeTab === 'manual' ? 'text-slate-900' : 'text-gray-400 hover:text-slate-600'}`}
                     >
                         Carga Manual
-                        {activeTab === 'manual' && <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#0C9997] rounded-t-full" />}
+                        {activeTab === 'manual' && <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#D2006E] rounded-t-full" />}
                     </button>
                     <button
                         onClick={() => setActiveTab('csv')}
@@ -211,7 +206,7 @@ export default function NuevaSolicitud() {
                             ${activeTab === 'csv' ? 'text-slate-900' : 'text-gray-400 hover:text-slate-600'}`}
                     >
                         Carga desde excel
-                        {activeTab === 'csv' && <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#0C9997] rounded-t-full" />}
+                        {activeTab === 'csv' && <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#D2006E] rounded-t-full" />}
                     </button>
                 </div>
 
@@ -221,7 +216,7 @@ export default function NuevaSolicitud() {
                         {/* Carga manual section */}
                         <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
                             <div className="flex items-center mb-6">
-                                <div className="w-6 h-6 rounded-full bg-[#E5F5F4] text-[#0C9997] flex items-center justify-center mr-3">
+                                <div className="w-6 h-6 rounded-full bg-[#FCEBF4] text-[#D2006E] flex items-center justify-center mr-3">
                                     <Link2 className="w-3.5 h-3.5" />
                                 </div>
                                 <h2 className="text-[16px] font-bold text-slate-900">Carga manual</h2>
@@ -237,7 +232,7 @@ export default function NuevaSolicitud() {
                                                 value={company}
                                                 onChange={(e) => setCompany(e.target.value)}
                                             >
-                                                <option>Banco Bolivariano</option>
+                                                <option>Banco de Guayaquil</option>
                                             </select>
                                             <ChevronDown className="w-4 h-4 text-gray-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                                         </div>
@@ -290,7 +285,7 @@ export default function NuevaSolicitud() {
                         {/* Firmante section */}
                         <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
                             <div className="flex items-center mb-6">
-                                <div className="w-6 h-6 rounded-full bg-[#E5F5F4] text-[#0C9997] flex items-center justify-center mr-3">
+                                <div className="w-6 h-6 rounded-full bg-[#FCEBF4] text-[#D2006E] flex items-center justify-center mr-3">
                                     <Link2 className="w-3.5 h-3.5" />
                                 </div>
                                 <h2 className="text-[16px] font-bold text-slate-900">Firmante</h2>
@@ -355,7 +350,7 @@ export default function NuevaSolicitud() {
 
                                 {/* Firmantes List */}
                                 <div className="lg:col-span-2">
-                                    <div className="border border-[#0C9997] rounded-xl p-4 h-full min-h-[180px]">
+                                    <div className="border border-[#D2006E] rounded-xl p-4 h-full min-h-[180px]">
                                         <h3 className="text-[14px] font-bold text-slate-800 mb-3">
                                             Lista de firmantes ({firmantes.length})
                                         </h3>
@@ -397,7 +392,7 @@ export default function NuevaSolicitud() {
                         {/* Selectors */}
                         <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
                             <div className="flex items-center mb-6">
-                                <div className="w-6 h-6 rounded-full bg-[#E5F5F4] text-[#0C9997] flex items-center justify-center mr-3">
+                                <div className="w-6 h-6 rounded-full bg-[#FCEBF4] text-[#D2006E] flex items-center justify-center mr-3">
                                     <Link2 className="w-3.5 h-3.5" />
                                 </div>
                                 <h2 className="text-[16px] font-bold text-slate-900">Carga desde excel</h2>
@@ -413,7 +408,7 @@ export default function NuevaSolicitud() {
                                                 value={company}
                                                 onChange={(e) => setCompany(e.target.value)}
                                             >
-                                                <option>Banco Bolivariano</option>
+                                                <option>Banco de Guayaquil</option>
                                             </select>
                                             <ChevronDown className="w-4 h-4 text-gray-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                                         </div>
@@ -458,7 +453,7 @@ export default function NuevaSolicitud() {
                         <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
                             <div className="flex items-center justify-between mb-6">
                                 <div className="flex items-center">
-                                    <div className="w-6 h-6 rounded-full bg-[#E5F5F4] text-[#0C9997] flex items-center justify-center mr-3">
+                                    <div className="w-6 h-6 rounded-full bg-[#FCEBF4] text-[#D2006E] flex items-center justify-center mr-3">
                                         <Link2 className="w-3.5 h-3.5" />
                                     </div>
                                     <h2 className="text-[16px] font-bold text-slate-900">Carga tu CSV</h2>
@@ -567,7 +562,7 @@ export default function NuevaSolicitud() {
                         </button>
                         <button
                             onClick={handleEnviarSolicitud}
-                            className="px-6 py-2.5 bg-[#0C9997] hover:bg-[#0a8785] text-white text-[13px] font-semibold rounded-lg flex items-center shadow-sm transition-colors"
+                            className="px-6 py-2.5 bg-[#D2006E] hover:bg-[#A80058] text-white text-[13px] font-semibold rounded-lg flex items-center shadow-sm transition-colors"
                         >
                             Enviar solicitud <ArrowRight className="w-4 h-4 ml-2" />
                         </button>

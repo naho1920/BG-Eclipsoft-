@@ -26,8 +26,7 @@ export default function EditorPlantilla() {
     const [newVarDesc, setNewVarDesc] = useState('');
     const [newVarOrder, setNewVarOrder] = useState('');
     const [newVarIsSignature, setNewVarIsSignature] = useState('no');
-
-    // Dropdown and Edit States
+    const [newVarSignerOption, setNewVarSignerOption] = useState('');
     const [activeDropdown, setActiveDropdown] = useState(null);
     const [editingVarId, setEditingVarId] = useState(null);
 
@@ -58,7 +57,7 @@ export default function EditorPlantilla() {
         // We construct a styled HTML span block that looks exactly like our variables.
         // We set contenteditable="false" on the pill so the user can't type inside the variable pill itself,
         // but can type around it.
-        const bgColor = isSignature ? '#0f172a' : '#097A78'; // Use dark gray for signatures, brand color for variables
+        const bgColor = isSignature ? '#0f172a' : '#A80058'; // Use dark gray for signatures, brand color for variables
 
         const htmlPayload = `<span class="inline-flex items-center text-white pl-2 pr-1 py-1 rounded shadow-sm text-[12px] font-medium mx-1 align-baseline cursor-default select-none transition-all" style="background-color: ${bgColor};" contenteditable="false" data-id="${item.id}">${item.content}<span class="delete-var-btn ml-1 px-1 cursor-pointer text-white/70 hover:text-white rounded-full hover:bg-white/20 inline-flex items-center justify-center font-bold" title="Eliminar variable">&times;</span></span>&nbsp;`;
 
@@ -283,7 +282,7 @@ export default function EditorPlantilla() {
                                 }
                             }}
                         >
-                            CONTRATO DE CORRESPONSALIA NO BANCARIA<br /><br />Conste por el presente instrumento, que suscriben de una parte, el BANCO BOLIVARIANO con R.U.C. No. 0190055965001, con domicilio principal en la ciudad de Cuenca; debidamente representado por quien suscribe este documento; parte a la que adelante se podrá denominar como "EL BANCO"; y por la otra parte, el/la Señor(a/ita)&nbsp;
+                            CONTRATO DE CORRESPONSALIA NO BANCARIA<br /><br />Conste por el presente instrumento, que suscriben de una parte, el BANCO DE GUAYAQUIL con R.U.C. No. 0190055965001, con domicilio principal en la ciudad de Cuenca; debidamente representado por quien suscribe este documento; parte a la que adelante se podrá denominar como "EL BANCO"; y por la otra parte, el/la Señor(a/ita)&nbsp;
                         </div>
 
                         {/* Fixed Signature Section */}
@@ -479,32 +478,55 @@ export default function EditorPlantilla() {
                                 <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
                             </div>
 
-                            <div className="flex items-center justify-between mt-2">
-                                <span className="text-[14px] text-[#48525b]">¿Es variable de firma?</span>
-                                <div className="flex gap-4">
-                                    <label className="flex items-center gap-2 cursor-pointer">
-                                        <input
-                                            type="radio"
-                                            name="isSignature"
-                                            value="si"
-                                            checked={newVarIsSignature === 'si'}
-                                            onChange={() => setNewVarIsSignature('si')}
-                                            className="w-4 h-4 border-[#b5bbbe] text-primary-600 focus:ring-primary-500"
-                                        />
-                                        <span className="text-[14px] text-[#48525b]">Sí</span>
-                                    </label>
-                                    <label className="flex items-center gap-2 cursor-pointer">
-                                        <input
-                                            type="radio"
-                                            name="isSignature"
-                                            value="no"
-                                            checked={newVarIsSignature === 'no'}
-                                            onChange={() => setNewVarIsSignature('no')}
-                                            className="w-4 h-4 border-[#b5bbbe] text-primary-600 focus:ring-primary-500"
-                                        />
-                                        <span className="text-[14px] text-[#48525b]">No</span>
-                                    </label>
+                            <div className="flex flex-col gap-2 mt-2">
+                                <div className="flex items-center justify-between">
+                                    <span className="text-[14px] text-[#48525b]">¿Variable de firmante?</span>
+                                    <div className="flex gap-4">
+                                        <label className="flex items-center gap-2 cursor-pointer">
+                                            <input
+                                                type="radio"
+                                                name="isSignature"
+                                                value="si"
+                                                checked={newVarIsSignature === 'si'}
+                                                onChange={() => setNewVarIsSignature('si')}
+                                                className="w-4 h-4 border-[#b5bbbe] text-primary-600 focus:ring-primary-500"
+                                            />
+                                            <span className="text-[14px] text-[#48525b]">Sí</span>
+                                        </label>
+                                        <label className="flex items-center gap-2 cursor-pointer">
+                                            <input
+                                                type="radio"
+                                                name="isSignature"
+                                                value="no"
+                                                checked={newVarIsSignature === 'no'}
+                                                onChange={() => {
+                                                    setNewVarIsSignature('no');
+                                                    setNewVarSignerOption('');
+                                                }}
+                                                className="w-4 h-4 border-[#b5bbbe] text-primary-600 focus:ring-primary-500"
+                                            />
+                                            <span className="text-[14px] text-[#48525b]">No</span>
+                                        </label>
+                                    </div>
                                 </div>
+
+                                {newVarIsSignature === 'si' && (
+                                    <div className="relative mt-2 animate-in fade-in slide-in-from-top-1 duration-200">
+                                        <select
+                                            value={newVarSignerOption}
+                                            onChange={(e) => setNewVarSignerOption(e.target.value)}
+                                            className="w-full bg-white border border-[#c2c7ca] text-[#48525b] text-[14px] px-[16px] py-[10px] rounded-[10px] appearance-none focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-all cursor-pointer"
+                                        >
+                                            <option value="">Seleccione opción de firmante</option>
+                                            <option value="Cedula firmante">Cedula firmante</option>
+                                            <option value="Celular firmante">Celular firmante</option>
+                                            <option value="Email firmante">Email firmante</option>
+                                            <option value="Dirección firmante">Dirección firmante</option>
+                                            <option value="Otro">Otro</option>
+                                        </select>
+                                        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                                    </div>
+                                )}
                             </div>
                         </div>
 
@@ -540,7 +562,7 @@ export default function EditorPlantilla() {
                                     {documentTitle}
                                 </h2>
                                 <Edit2 className="w-6 h-6 text-gray-400 shrink-0" />
-                                <div className="border border-[#0c9997] text-[#071E40] rounded-[28px] px-4 py-1.5 text-[12px] font-medium font-montserrat shrink-0">
+                                <div className="border border-[#D2006E] text-[#071E40] rounded-[28px] px-4 py-1.5 text-[12px] font-medium font-montserrat shrink-0">
                                     12 Páginas
                                 </div>
                             </div>

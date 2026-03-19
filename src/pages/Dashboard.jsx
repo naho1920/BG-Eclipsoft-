@@ -37,9 +37,9 @@ export default function Dashboard() {
                     <div>
                         <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">USUARIOS</p>
                         <p className="text-[32px] font-bold text-slate-900 leading-tight">124</p>
-                        <p className="text-[12px] font-semibold text-[#0C9997] mt-1">+12%</p>
+                        <p className="text-[12px] font-semibold text-[#D2006E] mt-1">+12%</p>
                     </div>
-                    <div className="w-11 h-11 rounded-xl bg-[#E5F5F4] text-[#0C9997] flex items-center justify-center">
+                    <div className="w-11 h-11 rounded-xl bg-[#FCEBF4] text-[#D2006E] flex items-center justify-center">
                         <Users className="w-5 h-5" />
                     </div>
                 </div>
@@ -47,7 +47,7 @@ export default function Dashboard() {
                     <div>
                         <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">PLANTILLAS</p>
                         <p className="text-[32px] font-bold text-slate-900 leading-tight">48</p>
-                        <p className="text-[12px] font-semibold text-[#0C9997] mt-1">+5</p>
+                        <p className="text-[12px] font-semibold text-[#D2006E] mt-1">+5</p>
                     </div>
                     <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-500 flex items-center justify-center">
                         <FileText className="w-5 h-5" />
@@ -74,7 +74,7 @@ export default function Dashboard() {
                             <Clock className="w-4 h-4 text-slate-500 mr-2" />
                             <h2 className="text-[15px] font-bold text-slate-900">Actividad reciente</h2>
                         </div>
-                        <button className="text-[12px] font-bold text-[#0C9997] uppercase tracking-wider hover:underline">
+                        <button className="text-[12px] font-bold text-[#D2006E] uppercase tracking-wider hover:underline">
                             VER TODO
                         </button>
                     </div>
@@ -87,7 +87,7 @@ export default function Dashboard() {
                                 <div className="flex-1 min-w-0">
                                     <p className="text-[13px] text-slate-700">
                                         <span className="font-bold">{item.user}</span>{' '}{item.action}{' '}
-                                        <span className="text-[#0C9997] font-medium">{item.target}</span>
+                                        <span className="text-[#D2006E] font-medium">{item.target}</span>
                                     </p>
                                     <p className="text-[11px] text-slate-400 mt-0.5 flex items-center">
                                         <Clock className="w-3 h-3 mr-1" />{item.time}
@@ -110,7 +110,7 @@ export default function Dashboard() {
                                 {/* Background circle */}
                                 <circle cx="64" cy="64" r={radius} fill="none" stroke="#f1f5f9" strokeWidth="12" />
                                 {/* Enviadas (teal) */}
-                                <circle cx="64" cy="64" r={radius} fill="none" stroke="#0C9997" strokeWidth="12"
+                                <circle cx="64" cy="64" r={radius} fill="none" stroke="#D2006E" strokeWidth="12"
                                     strokeDasharray={`${enviadasDash} ${circumference}`} strokeDashoffset="0" strokeLinecap="round" />
                                 {/* Completadas (orange) - offset after enviadas */}
                                 <circle cx="64" cy="64" r={radius} fill="none" stroke="#F97316" strokeWidth="12"
@@ -127,7 +127,7 @@ export default function Dashboard() {
                         <div className="space-y-2 w-full">
                             <div className="flex items-center justify-between text-[13px]">
                                 <div className="flex items-center">
-                                    <div className="w-2.5 h-2.5 rounded-full bg-[#0C9997] mr-2" />
+                                    <div className="w-2.5 h-2.5 rounded-full bg-[#D2006E] mr-2" />
                                     <span className="text-slate-600">Enviadas</span>
                                 </div>
                                 <span className="font-bold text-slate-800">{enviadas}%</span>
@@ -155,7 +155,7 @@ export default function Dashboard() {
             <div className="grid grid-cols-3 gap-5">
                 <button
                     onClick={() => navigate('/usuarios')}
-                    className="bg-[#0C9997] rounded-xl p-5 text-left hover:bg-[#0a8785] transition-colors shadow-sm group cursor-pointer"
+                    className="bg-[#D2006E] rounded-xl p-5 text-left hover:bg-[#A80058] transition-colors shadow-sm group cursor-pointer"
                 >
                     <div className="flex items-start justify-between">
                         <div>
@@ -169,29 +169,29 @@ export default function Dashboard() {
                 </button>
                 <button
                     onClick={() => navigate('/procesos')}
-                    className="bg-white rounded-xl border border-gray-200 p-5 text-left hover:border-[#0C9997] hover:shadow-md transition-all shadow-sm group cursor-pointer"
+                    className="bg-white rounded-xl border border-gray-200 p-5 text-left hover:border-[#D2006E] hover:shadow-md transition-all shadow-sm group cursor-pointer"
                 >
                     <div className="flex items-start justify-between">
                         <div>
                             <h3 className="text-[16px] font-bold text-slate-900 mb-1">Procesos</h3>
                             <p className="text-[12px] text-slate-500">Gestiona y crea nuevos procesos</p>
                         </div>
-                        <div className="w-9 h-9 rounded-lg bg-gray-100 flex items-center justify-center group-hover:bg-[#E5F5F4] transition-colors">
-                            <LayoutGrid className="w-5 h-5 text-slate-400 group-hover:text-[#0C9997] transition-colors" />
+                        <div className="w-9 h-9 rounded-lg bg-gray-100 flex items-center justify-center group-hover:bg-[#FCEBF4] transition-colors">
+                            <LayoutGrid className="w-5 h-5 text-slate-400 group-hover:text-[#D2006E] transition-colors" />
                         </div>
                     </div>
                 </button>
                 <button
                     onClick={() => navigate('/seguimiento')}
-                    className="bg-white rounded-xl border border-gray-200 p-5 text-left hover:border-[#0C9997] hover:shadow-md transition-all shadow-sm group cursor-pointer"
+                    className="bg-white rounded-xl border border-gray-200 p-5 text-left hover:border-[#D2006E] hover:shadow-md transition-all shadow-sm group cursor-pointer"
                 >
                     <div className="flex items-start justify-between">
                         <div>
                             <h3 className="text-[16px] font-bold text-slate-900 mb-1">Solicitudes</h3>
                             <p className="text-[12px] text-slate-500">Mantente al tanto de los estados de las solicitudes.</p>
                         </div>
-                        <div className="w-9 h-9 rounded-lg bg-gray-100 flex items-center justify-center group-hover:bg-[#E5F5F4] transition-colors">
-                            <Settings className="w-5 h-5 text-slate-400 group-hover:text-[#0C9997] transition-colors" />
+                        <div className="w-9 h-9 rounded-lg bg-gray-100 flex items-center justify-center group-hover:bg-[#FCEBF4] transition-colors">
+                            <Settings className="w-5 h-5 text-slate-400 group-hover:text-[#D2006E] transition-colors" />
                         </div>
                     </div>
                 </button>

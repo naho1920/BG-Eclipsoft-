@@ -62,12 +62,12 @@ export default function MainLayout() {
     return (
         <div className="flex h-screen overflow-hidden bg-background">
             {/* Sidebar */}
-            <div className="w-64 flex flex-col bg-gradient-to-b from-[#18AFA3] to-[#1CB5AB] text-white overflow-hidden relative shadow-xl">
+            <div className="w-64 flex flex-col bg-gradient-to-b from-[#D2006E] to-[#A80058] text-white overflow-hidden relative shadow-xl">
 
                 {/* Branding Header */}
                 <div className="pt-6 pb-4 px-6 relative z-10 flex flex-col items-center border-b border-light-teal border-opacity-20">
                     <img
-                        src="/Frame 2147224254.png"
+                        src="/Bancologo.png"
                         alt="Logo"
                         className="h-10 object-contain"
                     />

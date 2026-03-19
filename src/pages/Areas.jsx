@@ -3,10 +3,10 @@ import { Plus, RefreshCw, Edit2, Trash2, Filter, ChevronLeft, ChevronRight, Chev
 
 const MOCK_AREAS = [
     { id: 1, nombre: 'Financiero', descripcion: 'Financiero', compania: 'Eclipsoft' },
-    { id: 2, nombre: 'Financiero', descripcion: 'Financiero', compania: 'Banco Bolivariano' },
+    { id: 2, nombre: 'Financiero', descripcion: 'Financiero', compania: 'Banco de Guayaquil' },
 ];
 
-const COMPANIES = ['Eclipsoft', 'Banco Bolivariano', 'Corp. Favorita'];
+const COMPANIES = ['Eclipsoft', 'Banco de Guayaquil', 'Corp. Favorita'];
 
 export default function Areas() {
     const [areas, setAreas] = useState(MOCK_AREAS);
@@ -59,7 +59,7 @@ export default function Areas() {
                     </button>
                     <button
                         onClick={() => setShowModal(true)}
-                        className="bg-[#0C9997] hover:bg-[#0a8785] text-white px-5 py-2.5 rounded-lg flex items-center text-[14px] font-medium transition-colors shadow-sm"
+                        className="bg-[#D2006E] hover:bg-[#A80058] text-white px-5 py-2.5 rounded-lg flex items-center text-[14px] font-medium transition-colors shadow-sm"
                     >
                         Nueva área <Plus className="w-4 h-4 ml-2" />
                     </button>

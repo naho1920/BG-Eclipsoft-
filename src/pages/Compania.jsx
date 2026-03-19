@@ -56,7 +56,7 @@ export default function Compania() {
                     </button>
                     <button
                         onClick={() => setShowModal(true)}
-                        className="bg-[#0C9997] hover:bg-[#0a8785] text-white px-5 py-2.5 rounded-lg flex items-center text-[14px] font-medium transition-colors shadow-sm"
+                        className="bg-[#D2006E] hover:bg-[#A80058] text-white px-5 py-2.5 rounded-lg flex items-center text-[14px] font-medium transition-colors shadow-sm"
                     >
                         Nueva compañía <Plus className="w-4 h-4 ml-2" />
                     </button>

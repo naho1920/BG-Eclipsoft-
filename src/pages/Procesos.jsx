@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Plus, RefreshCw, Edit2, Trash2, Filter, ChevronLeft, ChevronRight, CheckCircle2 } from 'lucide-react';
 
 const MOCK_PROCESSES = [
@@ -9,9 +9,35 @@ const MOCK_PROCESSES = [
 
 export default function Procesos() {
     const navigate = useNavigate();
+    const location = useLocation();
     const [processes, setProcesses] = useState(MOCK_PROCESSES);
     const [processToDelete, setProcessToDelete] = useState(null);
-    const [toast, setToast] = useState({ visible: false, message: '' });
+    const [toast, setToast] = useState({ visible: false, message: '', title: '' });
+
+    useEffect(() => {
+        if (location.state?.showSuccessToast) {
+            // If we have a new process in state, add it to the list simulation
+            if (location.state?.toastMessage === 'Proceso creado con éxito') {
+                const newProcess = {
+                    id: Date.now(),
+                    companyId: 'BB',
+                    name: location.state?.processName || 'Nuevo Proceso de Contratación',
+                    date: new Date().toISOString().replace('T', ' ').split('.')[0]
+                };
+                setProcesses(prev => [newProcess, ...prev]);
+                setToast({ visible: true, message: 'Proceso creado con éxito', title: 'Éxito' });
+            } else {
+                setToast({ visible: true, message: location.state.toastMessage, title: 'Éxito' });
+            }
+
+            // Clear state to avoid re-showing on refresh
+            window.history.replaceState({}, document.title);
+
+            setTimeout(() => {
+                setToast({ visible: false, message: '', title: '' });
+            }, 3000);
+        }
+    }, [location]);
 
     const handleDeleteClick = (process) => {
         setProcessToDelete(process);
@@ -21,9 +47,9 @@ export default function Procesos() {
         if (processToDelete) {
             setProcesses(processes.filter(p => p.id !== processToDelete.id));
             setProcessToDelete(null);
-            setToast({ visible: true, message: 'Se eliminó con éxito el proceso.' });
+            setToast({ visible: true, message: 'Se eliminó con éxito el proceso.', title: 'Proceso eliminado' });
             setTimeout(() => {
-                setToast({ visible: false, message: '' });
+                setToast({ visible: false, message: '', title: '' });
             }, 3000);
         }
     };
@@ -168,7 +194,7 @@ export default function Procesos() {
                             </div>
                         </div>
                         <div>
-                            <h3 className="text-[15px] font-bold text-[#1a2f08] mb-1 leading-tight">Proceso eliminado</h3>
+                            <h3 className="text-[15px] font-bold text-[#1a2f08] mb-1 leading-tight">{toast.title}</h3>
                             <p className="text-[13px] text-[#55694c] leading-snug">
                                 {toast.message}
                             </p>
