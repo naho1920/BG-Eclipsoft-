@@ -20,10 +20,10 @@ export default function Login() {
     return (
         <div className="min-h-screen bg-gray-50 flex flex-col relative overflow-hidden font-sans">
             {/* Top Teal Header Section */}
-            <div className="h-[40vh] bg-[#D2006E] flex items-center justify-center pt-8">
+            <div className="h-[40vh] bg-[#08186C] flex items-center justify-center pt-8">
                 <img
                     src="/Bancologo.png"
-                    alt="Banco de Guayaquil"
+                    alt="Banco del Austro"
                     className="h-16 object-contain"
                 />
             </div>
@@ -41,7 +41,7 @@ export default function Login() {
                             <label className="text-[13px] font-bold text-gray-400 uppercase tracking-wide">
                                 Usuario
                             </label>
-                            <div className="relative border-b-2 border-gray-200 focus-within:border-[#D2006E] transition-colors pb-1 flex items-center">
+                            <div className="relative border-b-2 border-gray-200 focus-within:border-[#08186C] transition-colors pb-1 flex items-center">
                                 <Mail className="h-5 w-5 text-slate-400 mr-3" />
                                 <input
                                     type="text"
@@ -57,7 +57,7 @@ export default function Login() {
                             <label className="text-[13px] font-bold text-gray-400 uppercase tracking-wide">
                                 Contraseña
                             </label>
-                            <div className="relative border-b-2 border-gray-200 focus-within:border-[#D2006E] transition-colors pb-1 flex items-center">
+                            <div className="relative border-b-2 border-gray-200 focus-within:border-[#08186C] transition-colors pb-1 flex items-center">
                                 <Lock className="h-5 w-5 text-slate-400 mr-3" />
                                 <input
                                     type={showPassword ? "text" : "password"}
@@ -81,7 +81,7 @@ export default function Login() {
                                 <input
                                     id="remember-me"
                                     type="checkbox"
-                                    className="h-4 w-4 text-[#D2006E] focus:ring-[#D2006E] border-gray-300 rounded cursor-pointer"
+                                    className="h-4 w-4 text-[#08186C] focus:ring-[#08186C] border-gray-300 rounded cursor-pointer"
                                 />
                                 <label htmlFor="remember-me" className="ml-2 block text-[13px] font-medium text-slate-500 cursor-pointer">
                                     Recordarme
@@ -100,7 +100,7 @@ export default function Login() {
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="w-full flex justify-center py-4 px-4 rounded-xl shadow-lg shadow-[#D2006E]/20 text-[16px] font-bold text-white bg-[#D2006E] hover:bg-[#A80058] focus:outline-none transition-all duration-300 transform active:scale-[0.98] disabled:opacity-70"
+                                className="w-full flex justify-center py-4 px-4 rounded-xl shadow-lg shadow-[#08186C]/20 text-[16px] font-bold text-white bg-[#08186C] hover:bg-[#05104A] focus:outline-none transition-all duration-300 transform active:scale-[0.98] disabled:opacity-70"
                             >
                                 {loading ? 'Iniciando sesión...' : 'Iniciar sesión'}
                             </button>
@@ -111,7 +111,7 @@ export default function Login() {
                     <div className="mt-10 pt-6">
                         <p className="text-center text-[14px] text-slate-500 leading-relaxed font-medium">
                             Si presentas un inconveniente, comunícate con{' '}
-                            <a href="#" className="text-[#D2006E] font-bold hover:underline">
+                            <a href="#" className="text-[#08186C] font-bold hover:underline">
                                 soporte.
                             </a>
                         </p>

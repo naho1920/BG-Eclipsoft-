@@ -44,7 +44,7 @@ export default function NuevoUsuario() {
 
     const roles = ['Administrador', 'Gerente', 'Operador', 'Visualizador'];
     const tiposId = ['Cédula', 'RUC', 'Pasaporte'];
-    const empresas = ['Banco de Guayaquil'];
+    const empresas = ['Banco del Austro'];
     const tiposPersona = ['Natural', 'Jurídica'];
 
     const handleProfileSelect = (e) => {
@@ -108,7 +108,7 @@ export default function NuevoUsuario() {
                     <ArrowLeft className="w-4 h-4 mr-2" />
                     Regresar
                 </button>
-                <img src="/Logoheader.png" alt="Banco de Guayaquil" className="h-[28px] object-contain" />
+                <img src="/Logoheader.png" alt="Banco del Austro" className="h-[28px] object-contain" />
                 <div className="flex items-center space-x-3">
                     <div className="h-8 w-8 rounded-full bg-primary-600 text-white flex items-center justify-center font-semibold text-sm">M</div>
                     <div className="flex flex-col">
@@ -130,7 +130,7 @@ export default function NuevoUsuario() {
                             <React.Fragment key={s.num}>
                                 <div className="flex flex-col items-center">
                                     <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm transition-all
-                                        ${step > s.num ? 'bg-[#D2006E]' : step === s.num ? 'bg-[#D2006E]' : 'bg-gray-300'}`}>
+                                        ${step > s.num ? 'bg-[#08186C]' : step === s.num ? 'bg-[#08186C]' : 'bg-gray-300'}`}>
                                         {step > s.num ? <Check className="w-5 h-5" /> : s.icon}
                                     </div>
                                     <span className={`text-[11px] font-bold mt-2 uppercase tracking-wider
@@ -139,7 +139,7 @@ export default function NuevoUsuario() {
                                     </span>
                                 </div>
                                 {idx < steps.length - 1 && (
-                                    <div className={`flex-1 h-[3px] mx-4 rounded-full transition-all ${step > s.num ? 'bg-[#D2006E]' : 'bg-gray-200'}`} />
+                                    <div className={`flex-1 h-[3px] mx-4 rounded-full transition-all ${step > s.num ? 'bg-[#08186C]' : 'bg-gray-200'}`} />
                                 )}
                             </React.Fragment>
                         ))}
@@ -149,7 +149,7 @@ export default function NuevoUsuario() {
                 {/* Step Content */}
                 <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm mb-8">
                     <div className="flex items-center mb-6">
-                        <div className="w-6 h-6 rounded-full bg-[#FCEBF4] text-[#D2006E] flex items-center justify-center mr-3">
+                        <div className="w-6 h-6 rounded-full bg-[#EEF4FB] text-[#08186C] flex items-center justify-center mr-3">
                             <Link2 className="w-3.5 h-3.5" />
                         </div>
                         <h2 className="text-[16px] font-bold text-slate-900">
@@ -400,8 +400,8 @@ export default function NuevoUsuario() {
                     {step === 3 && (
                         <div className="fade-in">
                             <div className="rounded-xl bg-gray-50 border border-gray-200 p-8 flex flex-col items-center">
-                                <div className="w-14 h-14 bg-[#FCEBF4] rounded-xl flex items-center justify-center mb-4">
-                                    <FolderOpen className="w-7 h-7 text-[#D2006E]" />
+                                <div className="w-14 h-14 bg-[#EEF4FB] rounded-xl flex items-center justify-center mb-4">
+                                    <FolderOpen className="w-7 h-7 text-[#08186C]" />
                                 </div>
                                 <h3 className="text-[16px] font-bold text-slate-800 mb-1">Permisos</h3>
                                 <p className="text-[13px] text-slate-500 text-center max-w-md mb-6">Seleccione los procesos específicos a los que este usuario tendrá acceso de gestión.</p>
@@ -439,7 +439,7 @@ export default function NuevoUsuario() {
                                         {selectedProcesses.map((proc) => (
                                             <span
                                                 key={proc}
-                                                className="inline-flex items-center px-4 py-2 bg-[#D2006E] text-white text-[13px] font-medium rounded-full"
+                                                className="inline-flex items-center px-4 py-2 bg-[#08186C] text-white text-[13px] font-medium rounded-full"
                                             >
                                                 {proc}
                                                 <button

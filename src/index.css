@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary-500: #D2006E;
-  --color-primary-600: #A80058;
+  --color-primary-500: #08186C;
+  --color-primary-600: #05104A;
   --color-secondary-500: #D3A74A;
   --color-secondary-600: #B88E3E;
   --color-surface: #FFFFFF;
