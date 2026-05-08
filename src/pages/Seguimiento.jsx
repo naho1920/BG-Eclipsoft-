@@ -5,8 +5,8 @@ import { Filter, Eye, Copy, ChevronLeft, ChevronRight, ChevronDown, CheckCircle2
 const INITIAL_SOLICITUDES = [
     {
         secuencia: '7636820',
-        grupo: 'Banco Bo.',
-        compania: 'Banco Bo.',
+        grupo: 'Banco Au.',
+        compania: 'Banco Au.',
         proceso: 'Envio Acta de Reunión',
         identificacion: '0703685669',
         firmante: 'BYRON AÑAZCO',
@@ -15,8 +15,8 @@ const INITIAL_SOLICITUDES = [
     },
     {
         secuencia: '7636820',
-        grupo: 'Banco Bo.',
-        compania: 'Banco Bo.',
+        grupo: 'Banco Au.',
+        compania: 'Banco Au.',
         proceso: 'Contrato',
         identificacion: '0924454085',
         firmante: 'ADRIANA HERNANDEZ',
@@ -25,8 +25,8 @@ const INITIAL_SOLICITUDES = [
     },
     {
         secuencia: '7636820',
-        grupo: 'Banco Bo.',
-        compania: 'Banco Bo.',
+        grupo: 'Banco Au.',
+        compania: 'Banco Au.',
         proceso: 'Contrato',
         identificacion: '0924454085',
         firmante: 'MARIA PALADINES',

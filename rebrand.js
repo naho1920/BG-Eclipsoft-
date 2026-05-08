@@ -30,7 +30,7 @@ files.forEach(file => {
     
     // Update texts
     content = content.replace(/Banco Bolivariano/gi, 'Banco de Guayaquil');
-    content = content.replace(/Banco Bo\./g, 'Banco Gu.'); // Specific abbreviation found in group logic
+    content = content.replace(/Banco Bo\./g, 'Banco Au.'); // Specific abbreviation found in group logic
     
     // Update colors
     content = content.replace(/#0C9997/gi, '#D2006E');
